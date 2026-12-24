@@ -45,5 +45,20 @@ document.getElementById('reportForm').addEventListener('submit',async e=>{e.prev
 async function loadReports(){msg('dashMsg','Loading…');const {data,error}=await db.from('reports').select('*').order('created_at',{ascending:false});if(error){msg('dashMsg','Dashboard error: '+error.message);return}allReports=data||[];render()}
 function render(){const region=document.getElementById('regionFilter').value,district=document.getElementById('districtFilter').value.toLowerCase();const list=allReports.filter(x=>(!region||x.region===region)&&(!district||(x.district||'').toLowerCase().includes(district)));document.getElementById('summary').textContent='Total submissions: '+list.length+' | Average compliance: '+(list.length?Math.round(list.reduce((a,x)=>a+Number(x.compliance_score||0),0)/list.length)+'%':'—');document.getElementById('rows').innerHTML=list.map(x=>'<tr><td>'+x.reporting_date+'</td><td>'+x.region+'</td><td>'+x.district+'</td><td>'+x.officer+'</td><td>'+x.clusters+'</td><td>'+x.compliance_score+'%</td><td>'+x.followup_count+'</td></tr>').join('')||'<tr><td colspan="7">No submissions found.</td></tr>';msg('dashMsg','')}
 document.getElementById('refresh').onclick=loadReports;document.getElementById('regionFilter').onchange=render;document.getElementById('districtFilter').oninput=render;
-document.getElementById('csv').onclick=()=>{const lines=[['Date','Region','District','Officer','Clusters','Compliance','Follow-up'],...allReports.map(x=>[x.reporting_date,x.region,x.district,x.officer,x.clusters,x.compliance_score,x.followup_count])];const csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='school-clustering-reports.csv';a.click()};
+document.getElementById('csv').onclick=()=>{
+  const baseHeaders=['Reporting Date','Region','District','Taluka','Officer Name','Designation','Contact Number','Reporting Period','Visit / Verification Reference','Number of Clusters','Compliance Score (%)','Follow-up Count','Overall Observations / Remarks','Submitted At'];
+  const areaHeaders=areas.flatMap((area,i)=>[`Area ${i+1}: ${area} — Response`,`Area ${i+1}: ${area} — Comments`,`Area ${i+1}: ${area} — Evidence Filename(s)`]);
+  const headers=[...baseHeaders,...areaHeaders];
+  const rows=allReports.map(x=>{
+    const responses=Array.isArray(x.responses)?x.responses:[];
+    const areaValues=areas.flatMap((area,i)=>{
+      const answer=responses.find(r=>r.area===area)||responses[i]||{};
+      return [answer.status||'',answer.comment||'',Array.isArray(answer.evidence)?answer.evidence.join('; '):(answer.evidence||'')];
+    });
+    return [x.reporting_date,x.region,x.district,x.taluka,x.officer,x.designation,x.phone,x.reporting_period,x.reference,x.clusters,x.compliance_score,x.followup_count,x.overall_remarks,x.created_at,...areaValues];
+  });
+  const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='school-clustering-complete-reports.csv';a.click();URL.revokeObjectURL(a.href);
+};
 </script></body></html>
