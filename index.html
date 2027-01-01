@@ -212,18 +212,19 @@ function showReportDetail(index){
  const x=allReports[index];if(!x)return;const responses=Array.isArray(x.responses)?x.responses:[];
  document.getElementById('detailMeta').textContent=[x.officer,x.reporting_date,x.region,x.district,x.taluka].filter(Boolean).join(' · ');
  const complete=responses.filter(a=>a.status).length,follow=responses.filter(a=>['No','Partially Completed'].includes(a.status)).length;
- document.getElementById('detailSummary').innerHTML='<div class="stat"><small>Checklist completed</small><strong>'+complete+'/13</strong></div><div class="stat"><small>Compliance</small><strong>'+Number(x.compliance_score||0)+'%</strong></div><div class="stat"><small>Follow-up items</small><strong>'+follow+'</strong></div>';
- document.getElementById('checklistDetails').innerHTML=areas.map((area,i)=>{const a=responses.find(r=>r.area===area)||responses[i]||{},status=a.status||'Not answered',cl=['Yes','Number'].includes(status)?'good':['No','Partially Completed'].includes(status)?'warn':status==='Not Applicable'?'':'bad',ev=Array.isArray(a.evidence)?a.evidence.join(', '):(a.evidence||'');return '<div class="check-row"><div><div class="check-title">'+(i+1)+'. '+safe(area)+'</div><div class="muted">'+safe(a.comment||'No comment provided')+'</div></div><div><span class="pill '+cl+'">'+safe(status)+'</span></div><div class="muted">'+(ev?'Evidence filename: '+safe(ev):'No evidence filename')+'</div></div>'}).join('')+'<div class="card"><b>Overall observations / remarks</b><p>'+safe(x.overall_remarks||'No remarks provided')+'</p><div class="muted">Designation: '+safe(x.designation)+' · Contact: '+safe(x.phone)+' · Period: '+safe(x.reporting_period)+' · Reference: '+safe(x.reference)+'</div></div>';
+ document.getElementById('detailSummary').innerHTML='<div class="stat"><small>Checklist completed</small><strong>'+complete+'/'+responses.length+'</strong></div><div class="stat"><small>Compliance</small><strong>'+Number(x.compliance_score||0)+'%</strong></div><div class="stat"><small>Follow-up items</small><strong>'+follow+'</strong></div>';
+ document.getElementById('checklistDetails').innerHTML=responses.map((a,i)=>{const area=a.area||('Checklist item '+(i+1)),status=a.status||'Not answered',cl=['Yes','Number'].includes(status)?'good':['No','Partially Completed'].includes(status)?'warn':status==='Not Applicable'?'':'bad',ev=Array.isArray(a.evidence)?a.evidence.join(', '):(a.evidence||'');return '<div class="check-row"><div><div class="check-title">'+(i+1)+'. '+safe(area)+'</div><div class="muted">'+safe(a.comment||'No comment provided')+'</div></div><div><span class="pill '+cl+'">'+safe(status)+'</span></div><div class="muted">'+(ev?'Evidence filename: '+safe(ev):'No evidence filename')+'</div></div>'}).join('')+'<div class="card"><b>Overall observations / remarks</b><p>'+safe(x.overall_remarks||'No remarks provided')+'</p><div class="muted">Designation: '+safe(x.designation)+' · Contact: '+safe(x.phone)+' · Period: '+safe(x.reporting_period)+' · Reference: '+safe(x.reference)+'</div></div>';
  document.getElementById('reportDetail').classList.remove('hidden');document.getElementById('reportDetail').scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.getElementById('csv').onclick=()=>{
   const baseHeaders=['Reporting Date','Region','District','Taluka','Officer Name','Designation','Contact Number','Reporting Period','Visit / Verification Reference','Number of Clusters','Compliance Score (%)','Follow-up Count','Overall Observations / Remarks','Submitted At'];
-  const areaHeaders=areas.flatMap((area,i)=>[`Area ${i+1}: ${area} — Response`,`Area ${i+1}: ${area} — Comments`,`Area ${i+1}: ${area} — Evidence Filename(s)`]);
+  const allAreaNames=[...new Set(allReports.flatMap(x=>(Array.isArray(x.responses)?x.responses:[]).map(a=>a.area).filter(Boolean)))];
+  const areaHeaders=allAreaNames.flatMap((area,i)=>[`Checklist item ${i+1}: ${area} — Response`,`Checklist item ${i+1}: ${area} — Comments`,`Checklist item ${i+1}: ${area} — Evidence Filename(s)`]);
   const headers=[...baseHeaders,...areaHeaders];
   const rows=allReports.map(x=>{
     const responses=Array.isArray(x.responses)?x.responses:[];
-    const areaValues=areas.flatMap((area,i)=>{
-      const answer=responses.find(r=>r.area===area)||responses[i]||{};
+    const areaValues=allAreaNames.flatMap(area=>{
+      const answer=responses.find(r=>r.area===area)||{};
       return [answer.status||'',answer.comment||'',Array.isArray(answer.evidence)?answer.evidence.join('; '):(answer.evidence||'')];
     });
     return [x.reporting_date,x.region,x.district,x.taluka,x.officer,x.designation,x.phone,x.reporting_period,x.reference,x.clusters,x.compliance_score,x.followup_count,x.overall_remarks,x.created_at,...areaValues];
