@@ -80,7 +80,7 @@ async function enter(session){
   }
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
-  document.getElementById('who').textContent=((p&&p.full_name)||user.email)+' — '+role;
+  document.getElementById('who').textContent=(role==='director'&&['imranmemon29@gmail.com','imranmemon29@rsu.edu.pk'].includes(String(user.email||'').toLowerCase()))?'Imran Khan Memon — Administrator':(((p&&p.full_name)||user.email)+' — '+role);
   if(role==='director'){
     document.getElementById('directorView').classList.remove('hidden');
     loadReports();
