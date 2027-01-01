@@ -145,10 +145,10 @@ const headteacherAreas=[
 ];
 let areas=directorAreas;
 function renderQuestions(){
- renderQuestions();
+ document.getElementById('questions').innerHTML=areas.map((a,i)=>'<div class="q"><b>'+(i+1)+'. '+a+'</b><div class="grid"><div class="field"><label>Response</label><select id="s'+i+'" required><option value="">Select response</option>'+(i===0?'<option>Number</option>':'<option>Yes</option><option>No</option><option>Partially Completed</option><option>Not Applicable</option>')+'</select></div><div class="field"><label>Comments</label><input id="c'+i+'"></div><div class="field"><label>Evidence filename (optional)</label><input id="e'+i+'" placeholder="Filename only"></div></div></div>').join('');
 }
 let user=null,role=null,allReports=[];
-document.getElementById('questions').innerHTML=areas.map((a,i)=>'<div class="q"><b>'+(i+1)+'. '+a+'</b><div class="grid"><div class="field"><label>Response</label><select id="s'+i+'" required><option value="">Select response</option>'+(i===0?'<option>Number</option>':'<option>Yes</option><option>No</option><option>Partially Completed</option><option>Not Applicable</option>')+'</select></div><div class="field"><label>Comments</label><input id="c'+i+'"></div><div class="field"><label>Evidence filename (optional)</label><input id="e'+i+'" placeholder="Filename only"></div></div></div>').join('');
+renderQuestions();
 function msg(id,t){document.getElementById(id).textContent=t}
 async function enter(session){
   if(!session || !session.user){msg('loginMsg','Login session not found. Please sign in again.');return;}
