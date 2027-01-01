@@ -117,4 +117,20 @@ document.getElementById('csv').onclick=()=>{
   const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='school-clustering-complete-reports.csv';a.click();URL.revokeObjectURL(a.href);
 };
-</script></body></html>
+</script></body></html> 
+<footer style="background:#123b50;color:#fff;text-align:center;padding:28px 15px;margin-top:40px;border-top:4px solid #c9a64b;font-family:Arial,sans-serif;">
+  <div style="font-size:12px;letter-spacing:1.5px;color:#e2c46b;">
+    DEVELOPED & MAINTAINED BY
+  </div>
+  <h3 style="margin:10px 0;font-size:20px;">
+    Imran Khan Memon
+  </h3>
+  <div style="font-size:14px;line-height:1.8;">
+    Program Officer, Reform Support Unit (RSU)<br>
+    School Education & Literacy Department<br>
+    Government of Sindh
+  </div>
+  <div style="font-size:11px;margin-top:12px;color:#cbd5e1;">
+    School Clustering Policy Monitoring Portal
+  </div>
+</footer>
