@@ -157,6 +157,8 @@ async function enter(session){
   const isAdmin=['imranmemon29@rsu.edu.pk','imranmemon29@gmail.com'].includes(email);
   let p=null;
   if(isAdmin){role='admin';p={full_name:'Imran Khan Memon'};}
+  else if(email==='deo@rsu.edu.pk'){role='deo';p={full_name:'District Education Officer'};}
+  else if(email==='clusterheadteacher@rsu.edu.pk'){role='headteacher';p={full_name:'Cluster Head Teacher'};}
   else{
     const {data:profile,error}=await db.from('profiles').select('full_name,role').eq('user_id',user.id).maybeSingle();
     if(error){msg('loginMsg','Profile error: '+error.message);await db.auth.signOut();return;}
