@@ -68,7 +68,9 @@ async function enter(session){
   const isDirectorKhi=String(user.email||'').toLowerCase()==='directorkhi@rsu.edu.pk';
   let p=null;
   if(isDirectorKhi){
-    role='director';
+    // This account is designated for direct checklist entry, not monitoring.
+    role='officer';
+    p={full_name:'Director Karachi'};
   }else{
     const {data:profile,error}=await db.from('profiles').select('full_name,role').eq('user_id',user.id).maybeSingle();
     if(error){msg('loginMsg','Profile error: '+error.message);await db.auth.signOut();return;}
