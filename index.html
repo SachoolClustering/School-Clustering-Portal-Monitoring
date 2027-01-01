@@ -134,3 +134,121 @@ document.getElementById('csv').onclick=()=>{
     School Clustering Policy Monitoring Portal
   </div>
 </footer>
+
+/* ===== PREMIUM RSU SCHOOL CLUSTERING THEME ===== */
+
+:root {
+  --primary: #102F46;
+  --primary-light: #194B65;
+  --secondary: #087F73;
+  --secondary-light: #E2F3EF;
+  --gold: #D6AD45;
+  --background: #F1F5F9;
+  --white: #FFFFFF;
+  --text: #263747;
+  --muted: #64748B;
+  --border: #DCE5EC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background) !important;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header, .head {
+  background: linear-gradient(120deg, #102F46, #087F73) !important;
+  color: white !important;
+  border-bottom: 4px solid var(--gold);
+  padding: 22px 5%;
+}
+
+h1, h2, h3 {
+  color: var(--primary);
+}
+
+header h1, .head h1,
+header h2, .head h2 {
+  color: white !important;
+}
+
+.card, .stat-card, .panel,
+section, .dashboard-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: 0 5px 18px rgba(16,47,70,.07);
+}
+
+button, .btn, input[type="submit"] {
+  background: var(--secondary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 11px 19px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+button:hover, .btn:hover,
+input[type="submit"]:hover {
+  background: var(--primary) !important;
+  transform: translateY(-1px);
+}
+
+input, select, textarea {
+  border: 1px solid var(--border) !important;
+  border-radius: 7px !important;
+  padding: 11px !important;
+  background: white !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--secondary) !important;
+  box-shadow: 0 0 0 3px rgba(8,127,115,.12);
+}
+
+table {
+  background: white;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  background: var(--primary) !important;
+  color: white !important;
+  padding: 13px;
+}
+
+td {
+  padding: 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover td {
+  background: var(--secondary-light);
+}
+
+footer {
+  background: var(--primary) !important;
+  color: white !important;
+  border-top: 4px solid var(--gold);
+}
+
+.badge, .status {
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+@media(max-width:768px) {
+  body { font-size: 14px; }
+  header, .head { padding: 16px 4%; }
+  table { display: block; overflow-x: auto; }
+  button, .btn { max-width: 100%; }
+}
