@@ -66,10 +66,16 @@ async function enter(session){
   if(!session || !session.user){msg('loginMsg','Login session not found. Please sign in again.');return;}
   user=session.user;
   const isDirectorKhi=String(user.email||'').toLowerCase()==='directorkhi@rsu.edu.pk';
-  const {data:p,error}=await db.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
-  if(error){msg('loginMsg','Profile error: '+error.message);await db.auth.signOut();return;}
-  if(!p && !isDirectorKhi){msg('loginMsg','Login successful, but no portal profile was found. Ask administrator to assign your role.');await db.auth.signOut();return;}
-  role=isDirectorKhi?'director':String(p.role||'').toLowerCase();
+  let p=null;
+  if(isDirectorKhi){
+    role='director';
+  }else{
+    const {data:profile,error}=await db.from('profiles').select('full_name,role').eq('user_id',user.id).maybeSingle();
+    if(error){msg('loginMsg','Profile error: '+error.message);await db.auth.signOut();return;}
+    if(!profile){msg('loginMsg','Login successful, but no portal profile was found. Ask administrator to assign your role.');await db.auth.signOut();return;}
+    p=profile;
+    role=String(p.role||'').toLowerCase();
+  }
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('who').textContent=((p&&p.full_name)||user.email)+' — '+role;
