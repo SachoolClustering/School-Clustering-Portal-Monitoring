@@ -53,13 +53,13 @@ body{font:15px Arial,sans-serif;margin:0;background:#f2f6f7;color:#1d2b36}.head{
 const SUPABASE_URL='https://jrvegxlsrnowrzupfihl.supabase.co';
 const SUPABASE_KEY='sb_publishable_Vh6Q6lUztVoTnW6R7NMc5Q_5DlYmriv';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const areas=[
+const directorAreas=[
 'Number of School Clusters in the Region',
 'DSE obtained cluster notifications from all districts and ensured no school is left out',
 'DEOs orient Cluster Head Teachers on the School Clustering Policy',
 'Teaching and non-teaching staff work under CHT supervision and records are maintained',
 'CHTs completed current-year Annual School Census data collection',
-'DEOs submitted quarterly cluster performance reports to DSE',
+'DSEs submitted quarterly cluster performance reports to DSE',
 'Quarterly reports cover academic activities, school improvement, enrolment, transition and dropout actions',
 'School documents addressed to DEO/DSE are routed through the CHT',
 'Cluster school repair and maintenance cases discussed with Education Engineering Works',
@@ -68,45 +68,125 @@ const areas=[
 'CHTs implement the Continuous Professional Development programme',
 'Enrolment enhancement and retention campaign conducted before the new academic year'
 ];
+const deoAreas=[
+'How many School Clusters exist in the district?',
+'Have orientation sessions been conducted for Cluster Head Teachers to enhance their understanding of the School Clustering Policy?',
+'Do all teaching and non-teaching staff working within the Cluster function under the supervision of the Cluster Head Teacher?',
+'Are District Cluster Committee meetings being held regularly?',
+'Are minutes of District Cluster Committee meetings submitted regularly to the Director of School Education and RSU?',
+'Is the DEO office receiving monthly progress reports of cluster workings from Cluster Head Teachers?',
+'Have Cluster Head Teachers completed current-year Annual School Census data collection conducted by SEMIS?',
+'Are all Cluster Head Teachers regularly attending District Cluster Committee meetings?',
+'Has the DEO submitted quarterly cluster performance reports to the Director School Education and Secretary SELD through RSU?',
+'Are Cluster Head Teachers making decisions regarding day-to-day affairs of clusters?',
+'Are Cluster Head Teachers signing school leaving certificates of pupils passing examinations from feeder and cell head schools?',
+'Are documents initiated by schools within the cluster and addressed to the DEO routed through the Cluster Head Teacher?',
+'Are service book entries of staff in cluster schools countersigned by the Cluster Head Teacher?',
+'Have repair and maintenance cases of cluster schools been discussed with the Education Engineering Works Division?',
+'Has the requirement for additional classrooms been assessed in all clusters?',
+'Has the DEO office submitted medium-wise, class-wise books demand to Sindh Textbook Board?',
+'Has a dedicated District OOSC Cell been established in the DEO office?',
+'Has the DEO office received regular feeder school visit reports from Cluster Head Teachers?',
+'Have inspection teams conducted annual inspection of cluster schools?',
+'Has the DEO office analysed annual examination results and taken measures to improve weak academic areas?',
+'Has the DEO prepared Cluster-wise Training Need Assessment of subject teachers?',
+'Are CHTs implementing the CPD Program as per CPD Model/policy?',
+'Have all Cluster Head Teachers submitted Training Need Assessment of teachers?',
+'Have Cluster Head Teachers submitted Cell Hub and feeder school visit reports to the DEO?',
+'Have Cluster Head Teachers submitted CPD progress reports of teachers to the DEO?',
+'Has the DEO submitted monthly cluster progress reports to the Director of School Education?',
+'Was the students enrolment enhancement and retention campaign conducted before the new academic year?',
+'Has the DEO office received consolidated budget estimates of Cluster Hub, Cell Hub and Feeder schools?',
+'Has the DEO office collected quarterly financial expenditure monitoring reports from Cluster Head Teachers?'
+];
+const headteacherAreas=[
+'How many feeder schools and Cell Hub schools, including the Cluster Hub, exist within this cluster?',
+'Is the Cluster Head Teacher supervising all teaching and non-teaching staff of feeder schools?',
+'Is the Cluster Head Teacher taking decisions regarding day-to-day matters of the cluster?',
+'Has the Cluster Hub School Head Teacher received the department communication regarding School Clustering Guidelines?',
+'Has the Cluster Head Teacher conducted orientation sessions for Head Masters of feeder schools?',
+'Has the Cluster Head Teacher collected Annual School Census forms from all feeder and Cell Hub schools?',
+'Were academic activities affected in any feeder or single-teacher school due to teacher leave or illness?',
+'Has an alternative teacher been deputed from within the cluster to ensure continuity of academic activities?',
+'Is the Cluster Head Teacher submitting biometric change forms for cluster staff to relevant authorities?',
+'Has the Cluster Head Teacher filled ACR/PER of teaching and non-teaching staff?',
+'Has the Cluster Head Teacher collected enrolment records to monitor enrolment, transition and dropout?',
+'Has the Cluster Head Teacher attended District Cluster Committee meetings as cluster representative?',
+'Has the Cluster Head Teacher prepared annual plans for school improvement, staff training and CPD?',
+'Are school-initiated documents and correspondence to the DEO or other authorities routed through the CHT office?',
+'Has the Cluster Head Teacher countersigned service book entries of staff in cluster schools?',
+'Has needs assessment identified resources required for infrastructure, repairs, furniture, labs, library and sports facilities?',
+'Is the CHT submitting biometric change forms whenever required?',
+'Has the CHT signed certificates of pupils graduating from feeder/cell head schools?',
+'Has the CHT collected, verified and consolidated accurate Annual School Census data from all cluster schools?',
+'Has the CHT ensured copies of the national curriculum are available to all cluster teachers?',
+'Are departmental academic policies implemented in letter and spirit within the cluster?',
+'Are copies of the Scheme of Studies available to all teachers?',
+'Are courses being taught in all classes according to the Scheme of Studies?',
+'Are student learning outcomes followed in academic planning and implementation?',
+'Have inspection teams conducted annual inspection of cluster schools during the current academic session?',
+'Has the CHT prepared Training Needs Assessment of teachers within the cluster?',
+'Has the CHT arranged Cluster Hub School meetings regarding CPD of cluster teachers?',
+'Has a dedicated room for teachers CPD activities been arranged at the Cluster Hub School?',
+'Has the CHT prepared teacher training records including history, performance and training needs?',
+'Has the CHT collected updated class-wise enrolment from feeder schools?',
+'Has the Head Teacher furnished cluster data to monitoring officials and submitted biometric change forms?',
+'Have Monitoring Officers provided Cluster School monitoring reports to the CHT?',
+'Have necessary actions been taken on the basis of monitoring reports?',
+'Has the CHT signed School Leaving Certificates before issuance?',
+'Is the CHT ensuring shared use of cluster facilities such as playground and science laboratory?',
+'Has the CHT guided Cell Hub and feeder school heads in preparing School Development Plans?',
+'Has the CHT supported schools in rationalized use of financial resources for School Development Plan targets?',
+'Has the CHT obtained latest quarterly expenditure statements from Cell Hub and feeder schools?',
+'Has the CHT visited Cell Hub and feeder schools to observe and assess progress?',
+'Has the CHT submitted visit reports of Cell Hub and feeder schools to the DEO?',
+'Has the CHT engaged the community and carried out an enrolment campaign?',
+'Has the CHT received updated enrolment details following the enrolment campaign?'
+];
+let areas=directorAreas;
+function renderQuestions(){
+ renderQuestions();
+}
 let user=null,role=null,allReports=[];
 document.getElementById('questions').innerHTML=areas.map((a,i)=>'<div class="q"><b>'+(i+1)+'. '+a+'</b><div class="grid"><div class="field"><label>Response</label><select id="s'+i+'" required><option value="">Select response</option>'+(i===0?'<option>Number</option>':'<option>Yes</option><option>No</option><option>Partially Completed</option><option>Not Applicable</option>')+'</select></div><div class="field"><label>Comments</label><input id="c'+i+'"></div><div class="field"><label>Evidence filename (optional)</label><input id="e'+i+'" placeholder="Filename only"></div></div></div>').join('');
 function msg(id,t){document.getElementById(id).textContent=t}
 async function enter(session){
   if(!session || !session.user){msg('loginMsg','Login session not found. Please sign in again.');return;}
   user=session.user;
-  const isDirectorKhi=String(user.email||'').toLowerCase()==='directorkhi@rsu.edu.pk';
+  const email=String(user.email||'').toLowerCase();
+  const isAdmin=['imranmemon29@rsu.edu.pk','imranmemon29@gmail.com'].includes(email);
   let p=null;
-  if(isDirectorKhi){
-    // This account is designated for direct checklist entry, not monitoring.
-    role='officer';
-    p={full_name:'Director Karachi'};
-  }else{
+  if(isAdmin){role='admin';p={full_name:'Imran Khan Memon'};}
+  else{
     const {data:profile,error}=await db.from('profiles').select('full_name,role').eq('user_id',user.id).maybeSingle();
     if(error){msg('loginMsg','Profile error: '+error.message);await db.auth.signOut();return;}
     if(!profile){msg('loginMsg','Login successful, but no portal profile was found. Ask administrator to assign your role.');await db.auth.signOut();return;}
-    p=profile;
-    role=String(p.role||'').toLowerCase();
+    p=profile;role=String(p.role||'').toLowerCase();
   }
+  if(email==='directorkhi@rsu.edu.pk') role='director_form';
+  if(role==='deo') areas=deoAreas;
+  else if(['headteacher','head_teacher','cht','cluster_head_teacher'].includes(role)) role='headteacher',areas=headteacherAreas;
+  else if(['director','director_form','officer'].includes(role)) areas=directorAreas;
+  else if(role==='admin') areas=directorAreas;
+  else {msg('loginMsg','Unrecognized role: '+role+'. Please assign deo, headteacher, director_form or admin.');await db.auth.signOut();return;}
+  renderQuestions();
+  document.querySelector('#reportForm h2').textContent=role==='deo'?'District Education Officer (DEO) Checklist':role==='headteacher'?'Cluster Head Teacher (CHT) Checklist':'Director Checklist';
+  document.querySelector('#reportForm .notice').textContent='Complete the checklist assigned to your role.';
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
-  document.getElementById('who').textContent=(role==='director'&&['imranmemon29@gmail.com','imranmemon29@rsu.edu.pk'].includes(String(user.email||'').toLowerCase()))?'Imran Khan Memon — Administrator':(((p&&p.full_name)||user.email)+' — '+role);
-  if(role==='director'){
-    document.getElementById('directorView').classList.remove('hidden');
-    loadReports();
-  }else{
-    document.getElementById('officerView').classList.remove('hidden');
-    document.getElementById('reportDate').value=new Date().toISOString().slice(0,10);
-  }
+  document.getElementById('who').textContent=role==='admin'?'Imran Khan Memon — Administrator':(((p&&p.full_name)||user.email)+' — '+role);
+  if(role==='admin'){document.getElementById('directorView').classList.remove('hidden');loadReports();}
+  else{document.getElementById('officerView').classList.remove('hidden');document.getElementById('reportDate').value=new Date().toISOString().slice(0,10);}
 }
 document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();msg('loginMsg','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error){msg('loginMsg',error.message);return}await enter(data.session)});
 db.auth.getSession().then(({data})=>{if(data.session)enter(data.session)});
 document.getElementById('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
-document.getElementById('reportForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const responses=areas.map((area,i)=>({area,status:document.getElementById('s'+i).value,comment:document.getElementById('c'+i).value,evidence:document.getElementById('e'+i).value?[document.getElementById('e'+i).value]:[]}));if(responses.some(x=>!x.status)){msg('formMsg','Please complete all 13 responses.');return}const vals=responses.slice(1),yes=vals.filter(x=>x.status==='Yes').length,partial=vals.filter(x=>x.status==='Partially Completed').length,na=vals.filter(x=>x.status==='Not Applicable').length,applicable=vals.length-na,score=applicable?Math.round((yes+partial*.5)/applicable*100):0;const payload={user_id:user.id,region:document.getElementById('region').value,district:document.getElementById('district').value,taluka:document.getElementById('taluka').value||null,officer:document.getElementById('officer').value,designation:document.getElementById('designation').value,reporting_date:document.getElementById('reportDate').value,phone:document.getElementById('phone').value||null,reporting_period:document.getElementById('period').value||null,reference:document.getElementById('reference').value||null,clusters:Number(responses[0].status)||0,responses,overall_remarks:document.getElementById('remarks').value||null,compliance_score:score,followup_count:vals.filter(x=>['No','Partially Completed'].includes(x.status)).length};msg('formMsg','Submitting…');const {error}=await db.from('reports').insert(payload);msg('formMsg',error?'Submission error: '+error.message:'Report submitted successfully to central database.');if(!error)e.target.reset()});
+document.getElementById('reportForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const responses=areas.map((area,i)=>({area,status:document.getElementById('s'+i).value,comment:document.getElementById('c'+i).value,evidence:document.getElementById('e'+i).value?[document.getElementById('e'+i).value]:[]}));if(responses.some(x=>!x.status)){msg('formMsg','Please complete all '+areas.length+' responses.');return}const vals=responses.slice(1),yes=vals.filter(x=>x.status==='Yes').length,partial=vals.filter(x=>x.status==='Partially Completed').length,na=vals.filter(x=>x.status==='Not Applicable').length,applicable=vals.length-na,score=applicable?Math.round((yes+partial*.5)/applicable*100):0;const payload={user_id:user.id,region:document.getElementById('region').value,district:document.getElementById('district').value,taluka:document.getElementById('taluka').value||null,officer:document.getElementById('officer').value,designation:document.getElementById('designation').value,reporting_date:document.getElementById('reportDate').value,phone:document.getElementById('phone').value||null,reporting_period:document.getElementById('period').value||null,reference:document.getElementById('reference').value||null,clusters:Number(responses[0].status)||0,responses,overall_remarks:document.getElementById('remarks').value||null,compliance_score:score,followup_count:vals.filter(x=>['No','Partially Completed'].includes(x.status)).length};msg('formMsg','Submitting…');const {error}=await db.from('reports').insert(payload);msg('formMsg',error?'Submission error: '+error.message:'Report submitted successfully to central database.');if(!error)e.target.reset()});
 async function loadReports(){msg('dashMsg','Loading…');const {data,error}=await db.from('reports').select('*').order('created_at',{ascending:false});if(error){msg('dashMsg','Dashboard error: '+error.message);return}allReports=data||[];render()}
 function safe(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function render(){
  const region=document.getElementById('regionFilter').value,district=document.getElementById('districtFilter').value.toLowerCase(),search=document.getElementById('searchFilter').value.toLowerCase(),monitor=document.getElementById('monitorFilter').value;
- const getMonitorStatus=x=>{const a=Array.isArray(x.responses)?x.responses:[],answered=a.filter(v=>v.status).length,follow=a.filter(v=>['No','Partially Completed'].includes(v.status)).length;if(!a.length)return 'none';if(answered<13)return 'incomplete';if(follow>0||Number(x.compliance_score||0)<80)return 'attention';return 'ontrack'};
+ const getMonitorStatus=x=>{const a=Array.isArray(x.responses)?x.responses:[],answered=a.filter(v=>v.status).length,follow=a.filter(v=>['No','Partially Completed'].includes(v.status)).length;if(!a.length)return 'none';if(answered<a.length)return 'incomplete';if(follow>0||Number(x.compliance_score||0)<80)return 'attention';return 'ontrack'};
  const list=allReports.filter(x=>(!region||x.region===region)&&(!district||(x.district||'').toLowerCase().includes(district))&&(!search||[x.officer,x.district,x.region,x.designation].some(v=>String(v||'').toLowerCase().includes(search)))&&(!monitor||getMonitorStatus(x)===monitor));
  const avg=list.length?Math.round(list.reduce((a,x)=>a+Number(x.compliance_score||0),0)/list.length):0;
  document.getElementById('statTotal').textContent=allReports.length;
@@ -122,7 +202,7 @@ function render(){
  list.forEach(x=>{const key=x.user_id||x.officer||'Unknown';if(!officerGroups.has(key))officerGroups.set(key,{name:x.officer||'Not recorded',region:x.region||'',district:x.district||'',reports:[],follow:0,score:0});const g=officerGroups.get(key);g.reports.push(x);g.follow+=Number(x.followup_count||0);g.score+=Number(x.compliance_score||0);if(x.reporting_date&&(!g.latestDate||x.reporting_date>g.latestDate)){g.latestDate=x.reporting_date;g.region=x.region||g.region;g.district=x.district||g.district;}});
  const officerRows=[...officerGroups.values()].map(g=>{const average=Math.round(g.score/g.reports.length),latest=g.reports.reduce((a,x)=>!a||String(x.reporting_date||'')>String(a.reporting_date||'')?x:a,null),latestAnswers=latest&&Array.isArray(latest.responses)?latest.responses.filter(a=>a.status).length:0,status=latestAnswers<13?'Incomplete':(g.follow>0||average<80?'Needs attention':'Good performance'),cls=status==='Good performance'?'good':status==='Needs attention'?'warn':'bad';return '<tr><td><b>'+safe(g.name)+'</b><div class="muted">Latest report: '+safe(g.latestDate||'—')+'</div></td><td>'+safe(g.region)+'<div class="muted">'+safe(g.district)+'</div></td><td>'+g.reports.length+'</td><td><span class="pill '+(average>=80?'good':average>=50?'warn':'bad')+'">'+average+'%</span></td><td><span class="pill '+(g.follow?'warn':'good')+'">'+g.follow+'</span></td><td><span class="pill '+cls+'">'+status+'</span></td></tr>'}).sort((a,b)=>0);
  document.getElementById('officerPerformanceRows').innerHTML=officerRows.join('')||'<tr><td colspan="6" class="empty-state">No officer performance data available for these filters.</td></tr>';
- document.getElementById('rows').innerHTML=list.map(x=>{const idx=allReports.indexOf(x),answered=(Array.isArray(x.responses)?x.responses:[]).filter(a=>a.status).length,percent=Math.round(answered/13*100),score=Number(x.compliance_score||0),follow=Number(x.followup_count||0);return '<tr><td>'+safe(x.reporting_date)+'</td><td><b>'+safe(x.officer)+'</b><div class="muted">'+safe(x.designation)+'</div></td><td>'+safe(x.region)+'<div class="muted">'+safe(x.district)+(x.taluka?' · '+safe(x.taluka):'')+'</div></td><td>'+safe(x.clusters)+'</td><td><span class="pill">'+answered+'/13 complete</span><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div><div class="muted">'+percent+'% filled</div></td><td><span class="pill '+(score>=80?'good':score>=50?'warn':'bad')+'">'+score+'%</span></td><td><span class="pill '+(follow?'warn':'good')+'">'+follow+'</span></td><td><span class="pill '+(getMonitorStatus(x)==='ontrack'?'good':getMonitorStatus(x)==='attention'?'warn':'bad')+'">'+(getMonitorStatus(x)==='ontrack'?'On track':getMonitorStatus(x)==='attention'?'Needs follow-up':getMonitorStatus(x)==='none'?'No checklist':'Incomplete')+'</span></td><td><button class="view-btn" data-report-index="'+idx+'">View checklist</button></td></tr>'}).join('')||'<tr><td colspan="9" class="empty-state">No reports match these filters.</td></tr>';
+ document.getElementById('rows').innerHTML=list.map(x=>{const idx=allReports.indexOf(x),answered=(Array.isArray(x.responses)?x.responses:[]).filter(a=>a.status).length,percent=total?Math.round(answered/total*100):0,score=Number(x.compliance_score||0),follow=Number(x.followup_count||0);return '<tr><td>'+safe(x.reporting_date)+'</td><td><b>'+safe(x.officer)+'</b><div class="muted">'+safe(x.designation)+'</div></td><td>'+safe(x.region)+'<div class="muted">'+safe(x.district)+(x.taluka?' · '+safe(x.taluka):'')+'</div></td><td>'+safe(x.clusters)+'</td><td><span class="pill">'+answered+'/'+total+' complete</span><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div><div class="muted">'+percent+'% filled</div></td><td><span class="pill '+(score>=80?'good':score>=50?'warn':'bad')+'">'+score+'%</span></td><td><span class="pill '+(follow?'warn':'good')+'">'+follow+'</span></td><td><span class="pill '+(getMonitorStatus(x)==='ontrack'?'good':getMonitorStatus(x)==='attention'?'warn':'bad')+'">'+(getMonitorStatus(x)==='ontrack'?'On track':getMonitorStatus(x)==='attention'?'Needs follow-up':getMonitorStatus(x)==='none'?'No checklist':'Incomplete')+'</span></td><td><button class="view-btn" data-report-index="'+idx+'">View checklist</button></td></tr>'}).join('')||'<tr><td colspan="9" class="empty-state">No reports match these filters.</td></tr>';
  msg('dashMsg','');
 }
 document.getElementById('refresh').onclick=loadReports;document.getElementById('regionFilter').onchange=render;document.getElementById('districtFilter').oninput=render;document.getElementById('searchFilter').oninput=render;document.getElementById('monitorFilter').onchange=render;
